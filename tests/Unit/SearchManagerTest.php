@@ -5,7 +5,7 @@ namespace MonkeysLegion\Search\Tests\Unit;
 
 use MonkeysLegion\Search\Dto\IndexConfig;
 use MonkeysLegion\Search\Dto\SearchQuery;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Enum\EngineDriver;
 use MonkeysLegion\Search\Exceptions\SearchException;
 use MonkeysLegion\Search\Query\Builder;

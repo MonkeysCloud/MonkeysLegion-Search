@@ -46,14 +46,16 @@ final class NullEngine implements SearchEngineInterface
 
         // Sort
         if (!empty($query->sorts)) {
-            usort($hits, function($a, $b) use ($query) {
+            usort($hits, static function (SearchHit $a, SearchHit $b) use ($query): int {
                 foreach ($query->sorts as $sort) {
                     $field = $sort['field'];
                     $direction = $sort['direction'];
                     $aVal = $a->document[$field] ?? null;
                     $bVal = $b->document[$field] ?? null;
                     $cmp = ($aVal <=> $bVal) * ($direction->value === 'asc' ? 1 : -1);
-                    if ($cmp !== 0) return $cmp;
+                    if ($cmp !== 0) {
+                        return $cmp;
+                    }
                 }
                 return 0;
             });
@@ -161,14 +163,8 @@ final class NullEngine implements SearchEngineInterface
 
     public function raw(string $indexName, array $rawQuery): SearchResult
     {
-        // Null engine doesn't support raw queries — return empty
-        return new SearchResult(
-            hits: [],
-            total: 0,
-            page: 1,
-            perPage: 20,
-            meta: ['engine' => 'null', 'note' => 'raw queries not supported'],
-        );
+        // There is no native DSL; preserve the manager's unfiltered search fallback.
+        return $this->search(new SearchQuery(indexName: $indexName));
     }
 
     public function suggest(string $indexName, string $prefix, int $limit = 5): array
@@ -212,7 +208,7 @@ final class NullEngine implements SearchEngineInterface
         // Filter matching
         foreach ($query->filters as $filter) {
             $field = $filter['field'];
-            $operator = $filter['operator'];
+            $operator = strtoupper($filter['operator']);
             $value = $filter['value'];
             $docVal = $document[$field] ?? null;
 
@@ -223,9 +219,12 @@ final class NullEngine implements SearchEngineInterface
                 '<'      => $docVal < $value,
                 '>='     => $docVal >= $value,
                 '<='     => $docVal <= $value,
-                'in'     => is_array($value) && in_array($docVal, $value, true),
-                'not_in' => is_array($value) && !in_array($docVal, $value, true),
-                'like'   => is_string($docVal) && str_contains(strtolower($docVal), strtolower((string) $value)),
+                'IN'     => is_array($value) && in_array($docVal, $value, true),
+                'NOT IN', 'NOT_IN' => is_array($value) && !in_array($docVal, $value, true),
+                'BETWEEN' => is_array($value) && isset($value[0], $value[1])
+                    && $docVal !== null && $docVal >= $value[0] && $docVal <= $value[1],
+                'LIKE'   => is_string($docVal) && is_scalar($value)
+                    && str_contains(strtolower($docVal), strtolower((string) $value)),
                 default  => false,
             };
 

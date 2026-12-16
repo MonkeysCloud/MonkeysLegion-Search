@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MonkeysLegion\Search\Support;
@@ -13,10 +14,18 @@ namespace MonkeysLegion\Search\Support;
  */
 final readonly class HttpResponse
 {
+    public bool $isSuccess;
+    public bool $isClientError;
+    public bool $isServerError;
+
     public function __construct(
         public int $statusCode,
         public string $body,
-    ) {}
+    ) {
+        $this->isSuccess = $statusCode >= 200 && $statusCode < 300;
+        $this->isClientError = $statusCode >= 400 && $statusCode < 500;
+        $this->isServerError = $statusCode >= 500;
+    }
 
     /**
      * Decode the response body as JSON.
@@ -33,26 +42,5 @@ final readonly class HttpResponse
 
         /** @var array<string, mixed> */
         return json_decode($this->body, true, 512, JSON_THROW_ON_ERROR);
-    }
-
-    /**
-     * Whether the response indicates success (2xx).
-     */
-    public bool $isSuccess {
-        get => $this->statusCode >= 200 && $this->statusCode < 300;
-    }
-
-    /**
-     * Whether the response indicates a client error (4xx).
-     */
-    public bool $isClientError {
-        get => $this->statusCode >= 400 && $this->statusCode < 500;
-    }
-
-    /**
-     * Whether the response indicates a server error (5xx).
-     */
-    public bool $isServerError {
-        get => $this->statusCode >= 500;
     }
 }

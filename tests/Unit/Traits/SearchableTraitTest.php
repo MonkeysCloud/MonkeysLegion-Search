@@ -5,7 +5,7 @@ namespace MonkeysLegion\Search\Tests\Unit\Traits;
 
 use MonkeysLegion\Search\Attributes\Searchable;
 use MonkeysLegion\Search\Attributes\SearchField;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\SearchManager;
 use MonkeysLegion\Search\Traits\SearchableTrait;
 use PHPUnit\Framework\TestCase;

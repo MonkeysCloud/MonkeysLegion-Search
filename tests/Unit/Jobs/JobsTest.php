@@ -5,7 +5,7 @@ namespace MonkeysLegion\Search\Tests\Unit\Jobs;
 
 use MonkeysLegion\Search\Dto\IndexConfig;
 use MonkeysLegion\Search\Dto\SearchQuery;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Jobs\BulkIndexJob;
 use MonkeysLegion\Search\Jobs\DeleteDocumentJob;
 use MonkeysLegion\Search\Jobs\IndexDocumentJob;

@@ -601,6 +601,21 @@ $search->syncAll([Product::class, Article::class, User::class]);
 
 ✓ = Supported  ○ = Limited/Experimental
 
+## Engine namespace migration
+
+Use `MonkeysLegion\Search\Engines` for all adapter imports. For example, change
+`MonkeysLegion\Search\Engine\TypesenseEngine` to `MonkeysLegion\Search\Engines\TypesenseEngine`.
+Composer registers aliases for the six old `Engine` classes, so existing imports
+and type hints still work. `SearchManager` driver names and configuration keys are unchanged.
+`Engines\DatabaseEngine` is still available for direct registration with `registerEngine()`.
+
+Both namespaces now use the same implementations. The in-memory `NullEngine`
+applies filters, sorting, facets, and highlights; hits use the indexed ID and keep
+custom document fields as supplied. `raw()` ignores the native payload and runs an
+unfiltered search. The Meilisearch adapter uses the shared HTTP client and the same
+REST behavior and exceptions as `SearchManager` (including POST for document writes,
+where the old `Engines\MeilisearchEngine` used PUT).
+
 ## Architecture
 
 ```
