@@ -212,7 +212,7 @@ final class MeilisearchEngine implements SearchEngineInterface
                 '!='      => "{$field} != " . $this->q($val),
                 '>', '>=', '<', '<=' => "{$field} {$f['operator']} {$val}",
                 'BETWEEN' => "{$field} {$val[0]} TO {$val[1]}",
-                'IN'      => "{$field} IN [" . implode(', ', array_map(fn(mixed $v): string => $this->q($v), (array) $val)) . ']',
+                'IN', 'in' => "{$field} IN [" . implode(', ', array_map(fn(mixed $v): string => $this->q($v), (array) $val)) . ']',
                 'NOT IN'  => "NOT {$field} IN [" . implode(', ', array_map(fn(mixed $v): string => $this->q($v), (array) $val)) . ']',
                 default   => "{$field} {$f['operator']} " . $this->q($val),
             };
