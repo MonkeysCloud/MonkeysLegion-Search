@@ -5,7 +5,7 @@ namespace MonkeysLegion\Search\Tests\Unit\Query;
 
 use MonkeysLegion\Search\Dto\SearchQuery;
 use MonkeysLegion\Search\Dto\SearchResult;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Enum\SortDirection;
 use MonkeysLegion\Search\Query\Builder;
 

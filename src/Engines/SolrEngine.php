@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace MonkeysLegion\Search\Engine;
+namespace MonkeysLegion\Search\Engines;
 
 use MonkeysLegion\Search\Contracts\SearchEngineInterface;
 use MonkeysLegion\Search\Dto\Facet;

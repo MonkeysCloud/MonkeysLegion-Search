@@ -44,7 +44,10 @@
     "autoload": {
         "psr-4": {
             "MonkeysLegion\\Search\\": "src/"
-        }
+        },
+        "files": [
+            "src/Compatibility/engine-aliases.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

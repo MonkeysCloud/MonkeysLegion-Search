@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace MonkeysLegion\Search\Tests\Unit\Index;
 
 use MonkeysLegion\Search\Dto\IndexConfig;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Index\Reindexer;
 use PHPUnit\Framework\TestCase;
 

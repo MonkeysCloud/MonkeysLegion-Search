@@ -5,7 +5,7 @@ namespace MonkeysLegion\Search\Tests\Unit\Query;
 
 use MonkeysLegion\Search\Contracts\SearchScopeInterface;
 use MonkeysLegion\Search\Dto\IndexConfig;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Query\Builder;
 use MonkeysLegion\Search\Query\MultiIndexBuilder;
 use PHPUnit\Framework\TestCase;

@@ -6,7 +6,7 @@ namespace MonkeysLegion\Search\Tests\Unit\Query;
 use MonkeysLegion\Search\Dto\SearchHit;
 use MonkeysLegion\Search\Dto\SearchQuery;
 use MonkeysLegion\Search\Dto\SearchResult;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Query\LazyResults;
 use PHPUnit\Framework\TestCase;
 

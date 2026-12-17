@@ -7,7 +7,7 @@ use MonkeysLegion\Search\Attributes\Searchable;
 use MonkeysLegion\Search\Attributes\SearchField;
 use MonkeysLegion\Search\Dto\IndexConfig;
 use MonkeysLegion\Search\Dto\SearchQuery;
-use MonkeysLegion\Search\Engine\NullEngine;
+use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Observers\SearchObserver;
 use MonkeysLegion\Search\SearchManager;
 use MonkeysLegion\Search\Traits\SearchableTrait;

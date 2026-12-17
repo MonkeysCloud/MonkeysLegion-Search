@@ -6,12 +6,15 @@ namespace MonkeysLegion\Search\Tests\Unit\Engines;
 use MonkeysLegion\Search\Dto\{IndexConfig, SearchQuery};
 use MonkeysLegion\Search\Engines\NullEngine;
 use MonkeysLegion\Search\Enum\SortDirection;
+use MonkeysLegion\Search\SearchManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for the NullEngine.
  */
+#[CoversClass(NullEngine::class)]
 final class NullEngineTest extends TestCase
 {
     private NullEngine $engine;
@@ -109,6 +112,41 @@ final class NullEngineTest extends TestCase
         ));
 
         self::assertSame(2, $results->total);
+    }
+
+    #[Test]
+    public function managerNullDriverSupportsBuilderFiltersAndHighlights(): void
+    {
+        $manager = new SearchManager(config: ['engines' => ['default' => ['driver' => 'null']]]);
+        $manager->indexDocument('products', 'one', ['name' => 'Apple Watch', 'price' => 100]);
+        $manager->indexDocument('products', 'two', ['name' => 'Apple iPhone', 'price' => 200]);
+        $manager->indexDocument('products', 'three', ['name' => 'Apple iPad', 'price' => 300]);
+
+        $result = $manager->index('products')
+            ->query('apple')
+            ->whereBetween('price', 100, 200)
+            ->whereIn('price', [100, 200, 300])
+            ->whereNotIn('price', [100])
+            ->highlight('name')
+            ->get();
+
+        self::assertSame(1, $result->total);
+        self::assertSame('two', $result->hits[0]->id);
+        self::assertSame(['name' => '<em>Apple</em> iPhone'], $result->hits[0]->highlights);
+    }
+
+    #[Test]
+    public function rawSearchFallsBackToUnfilteredResults(): void
+    {
+        $document = ['id' => 'custom-id', 'name' => 'Widget'];
+        $this->engine->index('products', 'index-id', $document);
+        $this->engine->updateSettings('products', ['unused' => true]);
+
+        $result = $this->engine->raw('products', ['q' => 'ignored']);
+
+        self::assertSame(1, $result->total);
+        self::assertSame('index-id', $result->hits[0]->id);
+        self::assertSame($document, $result->hits[0]->document);
     }
 
     #[Test]

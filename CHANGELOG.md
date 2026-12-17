@@ -2,6 +2,15 @@
 
 All notable changes to `monkeyslegion-search` will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Consolidated all search adapters under `MonkeysLegion\Search\Engines`. The six previous `MonkeysLegion\Search\Engine` class names remain available as Composer-loaded aliases.
+- Unified the in-memory Null adapter and standardized Meilisearch on the shared HTTP client already used by `SearchManager`. See the README for behavior differences.
+
+### Fixed
+- Kept HTTP response status flags immutable without invalid readonly property hooks, so the shared adapter transport can load its response class.
+
 ## [1.0.0] — 2026-05-14
 
 ### Added
